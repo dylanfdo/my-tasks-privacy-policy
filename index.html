@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — My Tasks</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #0B1120;
+            color: #E2E8F0;
+            line-height: 1.65;
+            margin: 0;
+            padding: 32px 18px;
+        }
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            background: #111827;
+            border: 1px solid #1E293B;
+            border-radius: 16px;
+            padding: 28px 26px;
+        }
+        h1 { color: #3B82F6; margin-top: 0; font-size: 1.7rem; }
+        h2 { color: #93C5FD; font-size: 1.15rem; margin-top: 24px; }
+        a { color: #60A5FA; }
+        code {
+            background: #1E293B;
+            color: #93C5FD;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        .meta { color: #94A3B8; font-size: 0.9rem; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Privacy Policy — My Tasks</h1>
+    <p class="meta">Last Updated: December 2, 2026 &bull; Developer: <strong>DL Software Hub</strong> &bull; Package: <code>com.dylan.mytasks</code></p>
+
+    <p>
+        This Privacy Policy applies to the <strong>My Tasks</strong> mobile application (package name: <code>com.dylan.mytasks</code>), developed and published by <strong>DL Software Hub</strong> ("we", "our", or "us").
+    </p>
+    <p>
+        We value your privacy and are committed to transparency regarding how our application handles device features and data.
+    </p>
+
+    <h2>1. Information We Store Locally</h2>
+    <p>
+        <strong>My Tasks does NOT collect, upload, or store your personal tasks, checklists, expenses, or notes on any developer cloud server.</strong>
+    </p>
+    <p>
+        All tasks, subtasks, expenses, budgets, tags, and app preferences are stored strictly <strong>locally on your device</strong> using an Android Room (SQLite) database and <code>SharedPreferences</code>. Optional JSON backups and CSV expense exports are saved only to the location you choose on your device.
+    </p>
+
+    <h2>2. Device Permissions and Hardware Access</h2>
+    <p>To provide task scheduling, reminders, scanning, and local sync features, the application requests the following device permissions only when needed:</p>
+    <ul>
+        <li>
+            <strong>CAMERA (<code>android.permission.CAMERA</code>):</strong><br />
+            <strong>Purpose:</strong> Used solely to capture photos of paper grocery or task lists and extract checklist items on-device using Google ML Kit Text Recognition (100% offline).<br />
+            <strong>Data Handling:</strong> Captured images and recognized text are processed locally on your device and are never uploaded to any server.
+        </li>
+        <li>
+            <strong>RECORD_AUDIO (<code>android.permission.RECORD_AUDIO</code>):</strong><br />
+            <strong>Purpose:</strong> Used solely for voice dictation when you tap the microphone button to add tasks or expenses.<br />
+            <strong>Data Handling:</strong> Audio input is handled through Android's system Speech Recognition service and is not recorded or stored by My Tasks.
+        </li>
+        <li>
+            <strong>POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM &amp; RECEIVE_BOOT_COMPLETED:</strong><br />
+            <strong>Purpose:</strong> Used solely to schedule and deliver task reminder notifications on time, including after device restarts.
+        </li>
+        <li>
+            <strong>BIOMETRIC / FINGERPRINT:</strong><br />
+            <strong>Purpose:</strong> Used solely to lock and unlock the app via Android's hardware-backed BiometricPrompt. Biometric data never leaves your device hardware.
+        </li>
+        <li>
+            <strong>INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE &amp; CHANGE_WIFI_MULTICAST_STATE:</strong><br />
+            <strong>Purpose:</strong> Required to load banner advertisements via Google AdMob and to perform optional peer-to-peer local Wi-Fi sync with your own devices on the same local network.
+        </li>
+        <li>
+            <strong>BLUETOOTH (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_ADVERTISE</code>, <code>BLUETOOTH_CONNECT</code>):</strong><br />
+            <strong>Purpose:</strong> Used solely for optional offline Bluetooth Low Energy (BLE) peer-to-peer task sync between your own devices.
+        </li>
+    </ul>
+
+    <h2>3. Third-Party Services and Advertising (Google AdMob)</h2>
+    <p>
+        My Tasks displays banner advertisements served by <strong>Google AdMob</strong>. To deliver relevant ads and maintain service quality, Google AdMob and Google Play Services may automatically collect certain device information, including:
+    </p>
+    <ul>
+        <li>Device advertising identifier (Google Advertising ID / AAID)</li>
+        <li>IP address and approximate location</li>
+        <li>Crash logs, performance metrics, and diagnostic data</li>
+        <li>Ad interaction and impression data</li>
+    </ul>
+    <p>
+        These third-party service providers have their own privacy policies addressing how they use such information:
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a> and
+        <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">https://support.google.com/admob/answer/6128543</a>.
+    </p>
+    <p>
+        You can reset your advertising ID or opt out of personalized ads at any time through your Android device settings under <em>Settings &rarr; Google &rarr; Ads</em>.
+    </p>
+
+    <h2>4. Children's Privacy</h2>
+    <p>
+        My Tasks is not intended for or directed at children under the age of 13. DL Software Hub does not knowingly collect personally identifiable information from children under 13.
+    </p>
+
+    <h2>5. Changes &amp; Contact Us</h2>
+    <p>
+        We may update this Privacy Policy from time to time. If you have any questions or concerns, please contact <strong>DL Software Hub</strong> via the official developer support email listed on the Google Play Store app page.
+    </p>
+</div>
+</body>
+</html>
