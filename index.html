@@ -32,73 +32,91 @@
             font-size: 0.9em;
         }
         ul { padding-left: 20px; }
-        li { margin-bottom: 8px; }
+        li { margin-bottom: 10px; }
         .meta { color: #94A3B8; font-size: 0.9rem; margin-bottom: 20px; }
     </style>
 </head>
 <body>
 <div class="container">
     <h1>Privacy Policy — My Tasks</h1>
-    <p class="meta">Last Updated: December 2, 2026 &bull; Developer: <strong>DL Software Hub</strong> &bull; Package: <code>com.dylan.mytasks</code></p>
+    <p class="meta">Last Updated: December 17, 2026 &bull; Developer: <strong>DL Software Hub</strong> &bull; Package: <code>com.dylan.mytasks</code></p>
 
     <p>
-        This Privacy Policy applies to the <strong>My Tasks</strong> mobile application (package name: <code>com.dylan.mytasks</code>), developed and published by <strong>DL Software Hub</strong> ("we", "our", or "us").
+        This Privacy Policy applies to the <strong>My Tasks: To-Do &amp; Expenses</strong> ("My Tasks") mobile application (package name: <code>com.dylan.mytasks</code>), developed and published by <strong>DL Software Hub</strong> ("we", "our", or "us").
     </p>
     <p>
-        We value your privacy and are committed to transparency regarding how our application handles device features and data.
+        We value your privacy and are committed to clear, accurate transparency regarding how our application handles your data, device features, and third-party services.
     </p>
 
-    <h2>1. Information We Store Locally</h2>
+    <h2>1. Local-First Data Storage, Backups &amp; Data Deletion</h2>
     <p>
-        <strong>My Tasks does NOT collect, upload, or store your personal tasks, checklists, expenses, or notes on any developer cloud server.</strong>
+        <strong>My Tasks does NOT collect, upload, or store your personal tasks, checklists, expenses, budgets, or notes on any developer cloud server.</strong>
     </p>
-    <p>
-        All tasks, subtasks, expenses, budgets, tags, and app preferences are stored strictly <strong>locally on your device</strong> using an Android Room (SQLite) database and <code>SharedPreferences</code>. Optional JSON backups and CSV expense exports are saved only to the location you choose on your device.
-    </p>
-
-    <h2>2. Device Permissions and Hardware Access</h2>
-    <p>To provide task scheduling, reminders, scanning, and local sync features, the application requests the following device permissions only when needed:</p>
     <ul>
         <li>
-            <strong>CAMERA (<code>android.permission.CAMERA</code>):</strong><br />
-            <strong>Purpose:</strong> Used solely to capture photos of paper grocery or task lists and extract checklist items on-device using Google ML Kit Text Recognition (100% offline).<br />
-            <strong>Data Handling:</strong> Captured images and recognized text are processed locally on your device and are never uploaded to any server.
+            <strong>On-Device Storage:</strong> All tasks, subtasks, expenses, monthly budgets, tags, and app preferences are stored strictly <strong>locally on your device</strong> using an Android Room (SQLite) database and local <code>SharedPreferences</code>. Sensitive local sync pairing keys and offline Pro entitlement snapshots are encrypted on-device using Google Tink (AES-256-GCM backed by Android Keystore).
         </li>
         <li>
-            <strong>RECORD_AUDIO (<code>android.permission.RECORD_AUDIO</code>):</strong><br />
-            <strong>Purpose:</strong> Used solely for voice dictation when you tap the microphone button to add tasks or expenses.<br />
-            <strong>Data Handling:</strong> Audio input is handled through Android's system Speech Recognition service and is not recorded or stored by My Tasks.
+            <strong>No Automatic Cloud Backup:</strong> Android automatic cloud backup is disabled (<code>android:allowBackup="false"</code>) so your local task and expense database is not automatically uploaded to Google Drive backup by the operating system.
         </li>
         <li>
-            <strong>POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM &amp; RECEIVE_BOOT_COMPLETED:</strong><br />
-            <strong>Purpose:</strong> Used solely to schedule and deliver task reminder notifications on time, including after device restarts.
+            <strong>User-Controlled Local Exports &amp; Auto-Backups:</strong> Manual JSON backups and Pro CSV expense exports are saved only to the local location you select on your device. Optional Pro daily auto-backups are written exclusively to app-private local storage on your device.
         </li>
         <li>
-            <strong>BIOMETRIC / FINGERPRINT:</strong><br />
-            <strong>Purpose:</strong> Used solely to lock and unlock the app via Android's hardware-backed BiometricPrompt. Biometric data never leaves your device hardware.
-        </li>
-        <li>
-            <strong>INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE &amp; CHANGE_WIFI_MULTICAST_STATE:</strong><br />
-            <strong>Purpose:</strong> Required to load banner advertisements via Google AdMob and to perform optional peer-to-peer local Wi-Fi sync with your own devices on the same local network.
-        </li>
-        <li>
-            <strong>BLUETOOTH (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_ADVERTISE</code>, <code>BLUETOOTH_CONNECT</code>):</strong><br />
-            <strong>Purpose:</strong> Used solely for optional offline Bluetooth Low Energy (BLE) peer-to-peer task sync between your own devices.
+            <strong>Data Deletion:</strong> Because all personal content remains locally on your device, you can delete individual items, empty the Trash inside the app, clear app storage in Android Settings, or uninstall My Tasks at any time to permanently remove all locally stored data.
         </li>
     </ul>
 
-    <h2>3. Third-Party Services and Advertising (Google AdMob)</h2>
+    <h2>2. Device Permissions &amp; System Features</h2>
+    <p>To provide reminders, scanning, voice entry, security lock, and optional local peer-to-peer sync, My Tasks uses only the following system features and permissions:</p>
+    <ul>
+        <li>
+            <strong>Camera / Photo Picker &amp; On-Device OCR (No direct camera app permission required):</strong><br />
+            <strong>Purpose:</strong> Used when you choose to scan a paper checklist or receipt image to extract checklist items or expense amounts using on-device <strong>Google ML Kit Text Recognition</strong>.<br />
+            <strong>Data Handling:</strong> Photo capture is delegated to your device's system camera app or photo picker. Text recognition runs locally on your device, temporary captured photos stored in app cache are automatically deleted once scanning completes or is cancelled, and images or extracted text are never uploaded to any developer server. The ML Kit SDK may collect anonymized SDK performance and diagnostic metrics under Google's Privacy Policy.
+        </li>
+        <li>
+            <strong>Voice Input (System Speech Recognition — no direct microphone app permission required):</strong><br />
+            <strong>Purpose:</strong> Used when you tap the microphone button to dictate a task or expense.<br />
+            <strong>Data Handling:</strong> Dictation uses Android's system Speech Recognition intent (<code>RecognizerIntent</code>). My Tasks does not record audio streams or store voice recordings. Audio and speech-to-text transcription are processed by your device's configured system speech recognition provider (such as Google Speech Services) in accordance with that provider's privacy policy.
+        </li>
+        <li>
+            <strong>Reminders &amp; Alarms (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong><br />
+            <strong>Purpose:</strong> Used solely to schedule and deliver local task reminder notifications on time (falling back to inexact reminders if exact alarm permission is not granted) and to reschedule active reminders after device restarts, app updates, or time/timezone changes.
+        </li>
+        <li>
+            <strong>Biometric App Lock (<code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code>):</strong><br />
+            <strong>Purpose:</strong> Optional, free local lock powered by Android's hardware-backed <code>BiometricPrompt</code>. Biometric data is processed exclusively by the operating system and never leaves your device hardware. When App Lock is enabled, My Tasks also prevents screenshots/app-switcher previews (<code>FLAG_SECURE</code>) and redacts task details from lock-screen notifications.
+        </li>
+        <li>
+            <strong>Network Access &amp; Optional Local Wi-Fi Sync (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong><br />
+            <strong>Purpose:</strong> Required for Google AdMob ads, Google UMP consent checks, Google Play Billing purchase verification, and optional <strong>My Tasks Pro</strong> peer-to-peer local Wi-Fi sync.<br />
+            <strong>Local Sync Privacy:</strong> Wi-Fi sync is <strong>OFF by default</strong> and activates only when you explicitly turn it on and pair your devices. Sync connections are restricted to private local LAN IPv4 addresses and are encrypted end-to-end with per-peer 256-bit keys (AES-256-GCM) with replay and reflection protection. Your data is never sent through any cloud relay server.
+        </li>
+        <li>
+            <strong>Optional Offline Bluetooth LE Sync (<code>BLUETOOTH_ADVERTISE</code>, <code>BLUETOOTH_CONNECT</code>, and legacy <code>BLUETOOTH</code> / <code>BLUETOOTH_ADMIN</code> on Android 11 and below):</strong><br />
+            <strong>Purpose:</strong> Used solely for optional <strong>My Tasks Pro</strong> offline Bluetooth Low Energy (BLE) peer-to-peer sync between your own explicitly paired and bonded devices, without requiring location permissions or background Bluetooth scanning. Sync payloads are encrypted with per-peer keys and exchanged directly between devices.
+        </li>
+    </ul>
+
+    <h2>3. Advertising &amp; Privacy Consent (Google AdMob &amp; UMP)</h2>
     <p>
-        My Tasks displays banner advertisements served by <strong>Google AdMob</strong>. To deliver relevant ads and maintain service quality, Google AdMob and Google Play Services may automatically collect certain device information, including:
+        Free users of My Tasks may see <strong>banner advertisements</strong> and may voluntarily choose to watch an <strong>opt-in rewarded advertisement</strong> (for example, to unlock one additional on-device OCR scan after reaching the monthly free scan allowance). <strong>My Tasks Pro</strong> users enjoy a 100% ad-free experience with zero banner or rewarded ad requests.
+    </p>
+    <p>
+        Advertisements are served by <strong>Google AdMob</strong>. To deliver, measure, and prevent fraud on advertisements, Google AdMob and Google Play Services may automatically collect certain device and usage information (including via the Advertising ID permission <code>com.google.android.gms.permission.AD_ID</code>), such as:
     </p>
     <ul>
         <li>Device advertising identifier (Google Advertising ID / AAID)</li>
-        <li>IP address and approximate location</li>
+        <li>IP address and approximate location derived from IP</li>
+        <li>App interactions, ad impressions, and ad click events</li>
         <li>Crash logs, performance metrics, and diagnostic data</li>
-        <li>Ad interaction and impression data</li>
     </ul>
     <p>
-        These third-party service providers have their own privacy policies addressing how they use such information:
+        <strong>Consent Management (Google UMP):</strong> Where required by regional privacy laws (including in the EEA, UK, and Switzerland), My Tasks uses the <strong>Google User Messaging Platform (UMP)</strong> to request and honor your consent choices before loading ads. Where applicable, you can review or change your privacy choices at any time via <em>Settings &rarr; Privacy Options</em> inside the app.
+    </p>
+    <p>
+        These third-party services operate under Google's own privacy policies:
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a> and
         <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">https://support.google.com/admob/answer/6128543</a>.
     </p>
@@ -106,14 +124,22 @@
         You can reset your advertising ID or opt out of personalized ads at any time through your Android device settings under <em>Settings &rarr; Google &rarr; Ads</em>.
     </p>
 
-    <h2>4. Age Requirement (18+)</h2>
+    <h2>4. In-App Purchases &amp; Subscriptions (Google Play Billing)</h2>
     <p>
-        My Tasks is not intended for or directed at children under the age of 18. DL Software Hub does not knowingly collect personally identifiable information from anyone under the age of 18.
+        My Tasks offers optional <strong>My Tasks Pro</strong> upgrades—including recurring Monthly or Yearly subscriptions and a one-time Lifetime purchase—processed exclusively through <strong>Google Play Billing</strong> (<code>com.android.vending.BILLING</code>).
+    </p>
+    <p>
+        All payment methods, billing details, free trials, renewals, cancellations, and refunds are processed directly by <strong>Google Play</strong> under Google's Privacy Policy and Google Play Terms of Service. DL Software Hub never accesses, processes, or stores your credit card, bank, or payment details. Google Play supplies purchase status to verify Pro access, which is cached locally on your device in encrypted storage. You can manage or cancel any subscription at any time in the Google Play Store under <em>Payments &amp; subscriptions &rarr; Subscriptions</em>.
     </p>
 
-    <h2>5. Changes &amp; Contact Us</h2>
+    <h2>5. Age Requirement (18+)</h2>
     <p>
-        We may update this Privacy Policy from time to time. If you have any questions or concerns, please contact <strong>DL Software Hub</strong> via the official developer support email listed on the Google Play Store app page.
+        My Tasks is not intended for or directed at anyone under the age of 18. DL Software Hub does not knowingly collect personally identifiable information from anyone under the age of 18.
+    </p>
+
+    <h2>6. Changes &amp; Contact Us</h2>
+    <p>
+        We may update this Privacy Policy from time to time to reflect app updates or legal requirements. If you have any questions or concerns about this Privacy Policy, please contact <strong>DL Software Hub</strong> via the official developer support email listed on the Google Play Store app page.
     </p>
 </div>
 </body>
